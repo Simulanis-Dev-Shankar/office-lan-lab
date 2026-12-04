@@ -1,0 +1,24 @@
+name: office-lan-lab
+hosts:
+  - name: debian-server
+    base_box:
+      image: debian-12-lightweight
+      mgmt_user: ubuntu
+    flavor: standard.small
+routers:
+  []
+networks:
+  - name: office-lan
+    cidr: 10.50.10.0/24
+    accessible_by_user: true
+    hidden: false
+net_mappings:
+  - host: debian-server
+    network: office-lan
+    ip: 10.50.10.10
+router_mappings:
+  []
+groups:
+  - name: office-machines
+    nodes:
+      - debian-server
